@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TAVIKMART – Shop Everything, Delivered Fast</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/home.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="page-loader">
+  <div class="loader-logo">
+    <span class="loader-t">T</span><span class="loader-rest">AVIKMART</span>
+  </div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TAVIKMART</a>
+    <div class="nav-search">
+      <input type="text" id="global-search" placeholder="Search products, brands, categories…" autocomplete="off"/>
+      <button class="search-btn" onclick="doSearch()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <div id="search-dropdown" class="search-dropdown hidden"></div>
+    </div>
+    <div class="nav-actions">
+      <a href="pages/wishlist.html" class="nav-icon-btn" title="Wishlist">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge" id="wishlist-badge">0</span>
+      </a>
+      <a href="pages/cart.html" class="nav-icon-btn cart-btn" title="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="badge" id="cart-badge">0</span>
+      </a>
+      <div id="auth-nav">
+        <a href="pages/auth.html" class="btn-nav-login">Sign In</a>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="pages/products.html">All Products</a>
+    <a href="pages/cart.html">Cart</a>
+    <a href="pages/auth.html">Sign In / Register</a>
+    <a href="pages/seller-dashboard.html">Sell on TAVIKMART</a>
+  </div>
+</nav>
+
+<!-- FLYING CART PARTICLE -->
+<div id="fly-particle" class="fly-particle"></div>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🚀 Free delivery on first order</div>
+    <h1 class="hero-title">
+      <span class="ht-line">Everything</span>
+      <span class="ht-line accent">You Need.</span>
+      <span class="ht-line">Delivered.</span>
+    </h1>
+    <p class="hero-sub">Nigeria's fastest-growing marketplace. Thousands of sellers, millions of products.</p>
+    <div class="hero-cta">
+      <a href="pages/products.html" class="btn-primary btn-hero">Shop Now <span class="arrow">→</span></a>
+      <a href="pages/auth.html?mode=seller" class="btn-outline btn-hero">Start Selling</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="50000">0</span><span class="stat-lbl">Products</span></div>
+      <div class="stat"><span class="stat-num" data-target="12000">0</span><span class="stat-lbl">Sellers</span></div>
+      <div class="stat"><span class="stat-num" data-target="98">0</span><span class="stat-lbl">% Satisfied</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hc hc1"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&h=200&fit=crop" alt="Watch"/><span>₦45,000</span></div>
+      <div class="hc hc2"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=200&h=200&fit=crop" alt="Perfume"/><span>₦12,000</span></div>
+      <div class="hc hc3"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&h=200&fit=crop" alt="Shoes"/><span>₦28,000</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES STRIP -->
+<section class="categories-strip">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="cats-grid">
+      <a href="pages/products.html?cat=electronics" class="cat-card">
+        <div class="cat-icon">📱</div>
+        <span>Electronics</span>
+      </a>
+      <a href="pages/products.html?cat=fashion" class="cat-card">
+        <div class="cat-icon">👗</div>
+        <span>Fashion</span>
+      </a>
+      <a href="pages/products.html?cat=home" class="cat-card">
+        <div class="cat-icon">🏠</div>
+        <span>Home & Living</span>
+      </a>
+      <a href="pages/products.html?cat=beauty" class="cat-card">
+        <div class="cat-icon">💄</div>
+        <span>Beauty</span>
+      </a>
+      <a href="pages/products.html?cat=sports" class="cat-card">
+        <div class="cat-icon">⚽</div>
+        <span>Sports</span>
+      </a>
+      <a href="pages/products.html?cat=food" class="cat-card">
+        <div class="cat-icon">🛒</div>
+        <span>Grocery</span>
+      </a>
+      <a href="pages/products.html?cat=automotive" class="cat-card">
+        <div class="cat-icon">🚗</div>
+        <span>Automotive</span>
+      </a>
+      <a href="pages/products.html?cat=books" class="cat-card">
+        <div class="cat-icon">📚</div>
+        <span>Books</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH SALE BANNER -->
+<section class="flash-sale-banner">
+  <div class="container">
+    <div class="flash-inner">
+      <div class="flash-left">
+        <span class="flash-tag">⚡ FLASH SALE</span>
+        <h3>Deals Up to <span>70% OFF</span></h3>
+        <p>Limited time offers. Don't miss out!</p>
+        <div class="countdown" id="countdown">
+          <div class="cd-box"><span id="cd-h">00</span><label>HRS</label></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-box"><span id="cd-m">00</span><label>MIN</label></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-box"><span id="cd-s">00</span><label>SEC</label></div>
+        </div>
+      </div>
+      <a href="pages/products.html?sale=flash" class="btn-flash">View All Deals →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Products</h2>
+      <a href="pages/products.html" class="see-all">View All →</a>
+    </div>
+    <div class="products-grid" id="featured-products">
+      <!-- Injected by JS -->
+      <div class="product-skeleton"></div>
+      <div class="product-skeleton"></div>
+      <div class="product-skeleton"></div>
+      <div class="product-skeleton"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOP SELLERS BANNER -->
+<section class="top-sellers-banner">
+  <div class="container">
+    <h2 class="section-title">Top Sellers This Week</h2>
+    <div class="sellers-strip" id="top-sellers-strip">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="products-section new-arrivals">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">New Arrivals</h2>
+      <a href="pages/products.html?sort=new" class="see-all">View All →</a>
+    </div>
+    <div class="products-grid" id="new-arrivals-grid">
+      <div class="product-skeleton"></div>
+      <div class="product-skeleton"></div>
+      <div class="product-skeleton"></div>
+      <div class="product-skeleton"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SELL CTA BANNER -->
+<section class="sell-cta">
+  <div class="container">
+    <div class="sell-inner">
+      <div class="sell-text">
+        <h3>Want to Sell on TAVIKMART?</h3>
+        <p>Join thousands of sellers reaching millions of buyers across Nigeria. Easy setup, powerful dashboard.</p>
+        <a href="pages/auth.html?mode=seller" class="btn-primary">Become a Seller →</a>
+      </div>
+      <div class="sell-stats">
+        <div class="ss"><span>12K+</span><label>Active Sellers</label></div>
+        <div class="ss"><span>₦2B+</span><label>Monthly GMV</label></div>
+        <div class="ss"><span>3 days</span><label>Avg. Setup Time</label></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <h3>Stay in the Loop</h3>
+      <p>Get exclusive deals, new arrivals, and flash sales right in your inbox.</p>
+      <div class="nl-form">
+        <input type="email" id="nl-email" placeholder="Enter your email address…"/>
+        <button onclick="subscribeNewsletter()" class="btn-primary">Subscribe</button>
+      </div>
+      <p class="nl-note" id="nl-msg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">TAVIKMART</div>
+        <p>Nigeria's premier multi-vendor marketplace. Buy and sell anything, anywhere.</p>
+        <div class="social-links">
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Facebook">👥</a>
+          <a href="#" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="pages/products.html">All Products</a>
+        <a href="pages/auth.html">My Account</a>
+        <a href="pages/cart.html">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sell</h4>
+        <a href="pages/auth.html?mode=seller">Become a Seller</a>
+        <a href="pages/seller-dashboard.html">Seller Dashboard</a>
+        <a href="#">Seller Guide</a>
+        <a href="#">Fees & Commission</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help & Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Track Order</a>
+        <a href="#">Returns Policy</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Payment Methods</h4>
+        <div class="payment-icons">
+          <span class="pay-icon">PAYSTACK</span>
+          <span class="pay-icon">FLUTTERWAVE</span>
+          <span class="pay-icon">CASH ON DELIVERY</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TAVIKMART. All rights reserved. Built with ❤️ in Nigeria.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<!-- SCRIPTS -->
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/auth-state.js"></script>
+<script type="module" src="js/products.js"></script>
+<script type="module" src="js/cart.js"></script>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>
